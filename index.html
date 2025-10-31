@@ -7,12 +7,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Game Ular</h1>
-  <canvas id="gamecanvas" width="1000" height="400"></canvas>
-  <p>Score: <span id="score">0</span></p>
-  <p id="gameover" style="display:none;">Game Over!</p>
-  <button onclick="restartGame()">Restart</button>
-
+  <h1>🐍 Game Ular</h1>
+  <div id="game-container">
+    <canvas id="gamecanvas" width="1000" height="400"></canvas>
+  </div>
+  <div class="info">
+    <p>Score: <span id="score">0</span></p>
+    <button onclick="restartGame()">Restart</button>
+    <p id="gameover" style="display: none;">💀 Game Over!</p>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

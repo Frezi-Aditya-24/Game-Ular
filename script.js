@@ -13,19 +13,44 @@ let direction = 'RIGHT';
 let score = 0;
 let gameRunning = true;
 
+// Mulai musik latar otomatis saat game dimulai
+// 🎵 Tambahkan suara (gunakan .wav yang sudah dibuat)
+const eatSound = new Audio("assets/sound/eat.wav");
+const gameOverSound = new Audio("assets/sound/gameover.wav");
+const bgMusic = new Audio("assets/sound/bgmusic_loop.wav");
+bgMusic.loop = true;
+bgMusic.volume = 0.35;
+
+// Mulai musik latar otomatis saat game dimulai (beberapa browser butuh interaksi)
+bgMusic.play().catch(() => {
+  document.addEventListener('click', () => bgMusic.play(), { once: true });
+});
+
+// saat makan:
+eatSound.currentTime = 0;
+eatSound.play();
+
+// saat game over:
+gameOverSound.currentTime = 0;
+gameOverSound.play();
+bgMusic.pause();
+
+
+// Gambar ular & makanan
 function draw() {
-  ctx.fillStyle = "black";
+  ctx.fillStyle = "rgba(0,0,0,0.4)";
   ctx.fillRect(0, 0, canvass.width, canvass.height);
 
-  ctx.fillStyle = "lime";
+  ctx.fillStyle = '#00ff66';
   snake.forEach(segment => {
     ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize, gridSize);
   });
 
-  ctx.fillStyle = "red";
+  ctx.fillStyle = '#ff3300';
   ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize, gridSize);
 }
 
+// Logika permainan
 function update() {
   if (!gameRunning) return;
 
@@ -47,9 +72,12 @@ function update() {
 
   snake.unshift(head);
 
+  // 🍎 Cek apakah makan
   if (head.x === food.x && head.y === food.y) {
     score += 100;
     scoreElement.textContent = score;
+    eatSound.currentTime = 0;
+    eatSound.play();
     generateFood();
   } else {
     snake.pop();
@@ -66,6 +94,8 @@ function generateFood() {
 function endGame() {
   gameRunning = false;
   gameoverElement.style.display = 'block';
+  gameOverSound.play();
+  bgMusic.pause();
 }
 
 function gameloop() {
@@ -82,6 +112,7 @@ function restartGame() {
   gameoverElement.style.display = 'none';
   generateFood();
   draw();
+  bgMusic.play();
 }
 
 document.addEventListener('keydown', (e) => {
